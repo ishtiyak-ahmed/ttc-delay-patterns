@@ -1,3 +1,7 @@
+# Preserve committed bytes across platforms: checksums cover source, references and exports.
+# Do not let core.autocrlf silently change this reproducible evidence bundle.
+* -text
+
 # Preserve the exact Windows-saved Power BI bytes, including native CRLF and final blank lines.
 # Keep normal whitespace checks elsewhere; never normalize the authoritative report source.
 power_bi/final_project/project/** -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
