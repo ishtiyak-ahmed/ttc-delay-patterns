@@ -1,17 +1,18 @@
-# TTC Delay Patterns — Version 2 case study
+# TTC Delay Patterns — publication website
 
-React + TypeScript + Vite + Tailwind. Version 2 preserves the v0.1 editorial visual system while rendering the finalized six-section manuscript from `content/ttc-case-study-v2.md`. It includes semantic tables, selected native evidence figures, and explicit placeholders for the unfinished Power BI dashboard assets. No backend, credentials, SQLite connection or Python process is required at build/deploy time.
+A self-contained React, TypeScript, Vite and Tailwind publication. The case study is rendered from `content/ttc-publication.md`; `content/technical-notes.md` supplies the separate Technical Notes page. The prior v0.1/v2 manuscripts and evidence remain preserved. No Python process, database, credentials or running development computer is required to serve the production build.
 
-## Local development
+## Run locally
 
-From this directory, with Node 22.12+ (or Vite's supported Node 20.19 line):
+Use the Node version supported by the locked Vite package (Node 22.12+ or the supported 20.19 line). The current local verification used Node 26.7.0 and npm 11.19.0.
 
 ```sh
+cd website
 npm ci
 npm run dev
 ```
 
-Open Vite's printed localhost URL. Production checks:
+Open the printed URL. Both `/` and `/technical-notes.html` are actual HTML entry points. Production checks:
 
 ```sh
 npm run typecheck
@@ -20,60 +21,45 @@ npm run build
 npm run preview
 ```
 
-The npm lockfile is tracked. `node_modules/`, `dist/`, `.vercel/`, coverage and build caches are ignored. No API keys or environment variables are required. External fonts and analytics are not used.
+The build includes the maintained narrative, small aggregated evidence, seven local SVG figures, Source Sans 3 and its OFL licence, and the favicon. It does not bundle source CSVs, SQLite files, Python tooling, PBIP/PBIX files, private transfer packages or the approved reporting CSV bundle. No outside-root source access or environment variables are needed. The dependency lockfile is retained; no dependency was added for this publication revision.
 
-## Content and evidence
+## Content, evidence and review
 
-- `content/ttc-case-study-v2.md` is the authoritative report manuscript. `src/App.tsx` renders every section body directly from that file and adds interface labels and figures around it. No raw HTML execution is enabled in Markdown.
-- `src/App.tsx` keeps the v0.1 hero, section rail, evidence area, footer, and editorial hierarchy. The Power BI placeholders are deliberate: no dashboard image, embed, or public report URL has been supplied.
-- `src/data/evidence.json` is a deterministic, small projection of the checked-in approved export bundle. It records selection, raw hashes, bundle hashes and adapter hash. No values are fetched from a live data feed in the browser.
-- `docs/v2-content-coverage.md` maps the finalized manuscript sections to the v2 implementation and records remaining asset placeholders. `docs/v2-validation.md` records current checks and limits. The v0.1 audit and supplied design/handoff references remain preserved separately.
+- [Publication content/evidence coverage](docs/publication-coverage.md) maps all eight article sections, eight notes sections, figures, corrections and supporting evidence.
+- [Final validation and release gates](docs/final-publication-integration.md) distinguishes executed checks, owner-confirmed Windows results and the exact-schema coverage limitation. The prior [Phase 4 record](docs/publication-validation.md) is historical.
+- [Report capture integration](docs/report-capture-integration.md) explains the three original captures at their native aspect ratios, their manifest and maintenance procedure.
+- [Release verification](docs/release_readiness.md) records current checks and preview/production boundaries. [The publication checklist](docs/publication-checklist.md) describes the controlled deployment procedure for the existing TTC project.
+
+The existing read-only adapter and `src/data/evidence.json` remain unchanged. `tools/generate_publication_assets.py` verifies frozen bundle hashes and creates deterministic supplemental projections/figures. Neither introduces cleaning, code-family inference or new statistical definitions. `src/data/report-build.json` is an allowlisted, relative-path-only record of the final Windows source, separately labeled historical programmatic checkpoints and owner-confirmed runtime results; it does not expose private report files or infer a hosted runtime result.
 
 From the repository root:
 
 ```sh
 python3 -B scripts/export_website_evidence.py --check
-python3 -B -m unittest discover -s tests -v
+python3 -B website/tools/generate_publication_assets.py --check
+python3 -B website/tools/check_report_captures.py
+python3 -B scripts/verify_final_power_bi.py
+python3 -B -m unittest discover -s tests -q
 ```
 
-To inspect a future changed bundle without replacing reviewed evidence:
+The checked-in pages and assets build independently of those Python commands. `--check` validates deterministic evidence without rewriting it. Generating candidate publication assets is a deliberate authoring operation using the frozen approved bundle, not a live website data feed. Do not regenerate the underlying pipeline or exports to update the site.
 
-```sh
-python3 -B scripts/export_website_evidence.py --output /tmp/ttc-website-candidate-evidence.json
-```
-
-The adapter refuses a differing existing output. Review the candidate and source checksums before explicitly replacing the checked-in evidence; source CSVs are never changed by the adapter. It uses compatible additive measures, existing named-label eligibility and tie-preserving leader comparisons. It adds no cleaning, imputation, inferred descriptions or exposure denominators.
-
-## Vercel deployment readiness
-
-Do not deploy until the author approves the content, design and publication status.
+## Vercel settings — existing project
 
 | Setting | Value |
 | --- | --- |
-| Repository root directory | `website` |
-| Framework preset | Vite |
-| Install command | `npm ci` |
-| Build command | `npm run build` |
-| Output directory | `dist` |
+| Existing Git repository | `ishtiyak-ahmed/ttc-delay-patterns` |
+| Root Directory | `website` |
+| Framework Preset | Vite |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Node version | 26.x (authenticated existing-project setting; local checks used 26.7.0) |
 | Environment variables | None |
-| Node.js version | 24.x (set explicitly in Vercel project settings) |
-| Include source files outside Root Directory | Off; this app is self-contained |
+| Include source files outside Root Directory | Off |
 
-The app uses same-page anchor navigation, so it needs no client-route rewrite configuration. Node 24.x is supported by Vercel and satisfies the installed Vite requirements; local checks used Node 26.7.0, so the first Vercel build remains a hosting-environment check. No GitHub workflow, hosting registration or deployment has been created. Public website/dashboard URLs are not invented.
+Use the **existing** Vercel project to retain the current production URL. No new project, domain, route rewrite or server is required. The two pages use physical HTML paths and hash anchors. Test direct navigation and refresh at `/technical-notes.html#power-bi` as well as the article's existing shared anchors. There is no client-side `/technical-notes` route that requires a catch-all rewrite.
 
-### Exact deployment steps — only after publication approval
+Feature-branch commits must create **Preview** deployments, never replace the production alias. Confirm the existing Vercel project's production branch and domain settings before pushing. Use the existing project and the settings above; inspect the preview before any separately approved merge or production promotion. Do not deploy with a production target or change the current production URL as part of preview review.
 
-1. Approve the editorial baseline and any remaining dashboard placeholders. Authorize pushing the reviewed website branch/commit to the existing GitHub repository; nothing is automatically pushed by local build commands.
-2. In Vercel, select **Add New → Project**, connect GitHub, and import the existing `ishtiyak-ahmed/ttc-delay-patterns` repository. Grant repository access only as needed. Importing/deploying is a publication action: do not perform this during local review.
-3. Set **Root Directory** to `website`, **Framework Preset** to Vite, and the install/build/output/Node settings above. Do not set the output directory to the repository root or enable outside-root sources. No Python command, database, pipeline regeneration or environment secret is needed.
-4. Deliberately select the approved production branch/commit. `main` currently does not contain this website; do not assume its default deployment will include the site. Review automatic Git deployment behavior before connecting/pushing future changes.
-5. After approval, deploy and verify `/`, `/#overview`, `/#findings`, and `/#conclusion` by direct opening and refresh. Check all six sections, local assets, narrow-screen charts and official source links. Navigation is hash-based; there are no application routes such as `/findings` and no route rewrites are required.
-6. Confirm the chosen deployment is publicly viewable without Vercel sign-in before adding its stable production URL or custom domain to the resume. A private GitHub repository can remain private; its footer link will still require repository permission.
-
-Only `dist/` is served: HTML, CSS, JavaScript (including the maintained narrative and small aggregated evidence projection), and the favicon. Source docs, QA screenshots, raw CSVs, databases, approved analytical CSV bundles and Python code are not copied into it. Visitors need JavaScript enabled. Once hosted, the site remains available without the author's computer running.
-
-Reference: [Vercel Vite deployment](https://vercel.com/docs/frameworks/frontend/vite), [build/root-directory settings](https://vercel.com/docs/builds/configure-a-build), and [supported Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions). No account-side configuration or actual hosted deployment has yet been verified.
-
-## Pending author decisions
-
-Review the finalized manuscript in context, the retained editorial hero headline, dashboard and author-photo placeholders, and eventual personal-website and Power BI URLs. GitHub visibility/access should be checked before using the site as a recruiter-facing link. The source data attribution is separate from a software/content licence; no software licence was selected for the author. No TTC logos, fabricated dashboards or inferred broad operational families are used.
+The owner-confirmed final Windows-saved project is preserved in `../power_bi/final_project/`, with only its personal ExportFolder value emptied and cache/platform files excluded. Three original WebP captures are integrated byte-for-byte at native aspect ratios. See [the final integration/validation record](docs/final-publication-integration.md). The older Phase 4 validation document is retained as a historical checkpoint. No Power BI embed or public report URL is invented. The crimson identity retains the approved publication layout and separate blue/red analytical colours. The Portfolio navigation retains its explicit pending treatment. A successful website build establishes static-site readiness, not Power BI runtime acceptance or a completed Vercel deployment.

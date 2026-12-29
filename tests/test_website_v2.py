@@ -22,20 +22,22 @@ class WebsiteV2ContentTests(unittest.TestCase):
             "06 — Conclusion & Next Steps",
         ])
 
-    def test_renderer_uses_v2_manuscript_without_copying_section_bodies(self):
-        app = APP.read_text()
-        self.assertIn("../content/ttc-case-study-v2.md?raw", app)
-        self.assertIn("<Narrative body={section.body} />", app)
-        self.assertNotIn("../content/ttc-case-study.md?raw", app)
-        self.assertEqual(app.count("<DashboardPlaceholder page="), 3)
+    def test_publication_preserves_manuscript_and_renders_new_sources(self):
+        app=APP.read_text()
+        self.assertIn("../content/ttc-publication.md?raw",app)
+        self.assertIn("../content/technical-notes.md?raw",app)
+        self.assertIn("body(s.body,s.id)",app)
+        self.assertTrue(MANUSCRIPT.is_file())
 
-    def test_unfinished_destinations_are_explicit_placeholders(self):
-        app = APP.read_text()
-        self.assertIn("Personal portfolio URL pending", app)
-        self.assertIn("Verified asset pending", app)
-        self.assertIn("No dashboard image or interaction has been fabricated", app)
-        self.assertNotRegex(app, r"<img[^>]+dashboard")
+    def test_pending_portfolio_and_authentic_final_captures_remain_explicit(self):
+        import json
+        app=APP.read_text();captures=json.loads((ROOT/'website/src/data/report-captures.json').read_text())
+        self.assertIn('Portfolio URL has not yet been supplied',app)
+        self.assertEqual([c['id'] for c in captures],[1,2,3])
+        self.assertTrue(all(c['file'] and c['verified'] for c in captures))
+        self.assertIn('Enlarge original capture',app)
+        self.assertNotIn('capture pending',app)
+        self.assertNotIn('DashboardPlaceholder',app)
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == "__main__":unittest.main()

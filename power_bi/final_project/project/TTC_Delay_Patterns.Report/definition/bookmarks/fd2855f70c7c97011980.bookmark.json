@@ -1,0 +1,960 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset Data Quality",
+  "name": "fd2855f70c7c97011980",
+  "options": {
+    "targetVisualNames": [],
+    "suppressActiveSection": true,
+    "suppressDisplay": true,
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "Explore",
+    "sections": {
+      "Explore": {
+        "visualContainers": {
+          "0251230aaa4ac2323919": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "205b95b485923d06162a": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2169d290e708322a2996": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "cb6044fabbc887e20987",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "source_mode"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "DimMode",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "source_mode"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'bus'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "source_mode"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2417cc0f390318306fa0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2c6e4b46cca80a2e7293",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCode"
+                        }
+                      },
+                      "Property": "code_display_label"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a978809276390d8aa2c7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Incidents"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "906f268a688d18aa850a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Minutes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e740139a6de3b10dbb6a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Average Minutes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0b8822017649cb814029",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Zero Share"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8b41dcb085d8ce3a36c3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Incidents Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Incidents"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "3638fc739026b5fd4976": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b9106ddb3934cd06aeb8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimLine"
+                        }
+                      },
+                      "Property": "raw_line"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d8ec71d28adc0d853165",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Incidents"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ac9d9b8ae9b231872236",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Minutes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e975b8a81545006a6e70",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Average Minutes"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7e465a14cae50020bd24",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Zero Share"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3bbec7b1ee3a0b9c6a9e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Incidents Share"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Incidents"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "45c22fe212a48ee88747": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          },
+          "4dc1372b3f4529a0ef29": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "713badaa727604c63490",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Overview Missing Code Records"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "4e860b30f55e7e3f49b4": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "5420e2896672041f4482": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3cb59246d2a2dc748ce8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Coverage Note"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "64e6614ede7a84e78e91": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "760d9eb1a9a004dabf22": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "92e16410b5423378d6f0": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "aa56a85fd990d9ccfb31": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "b47949c9b10d32569260": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "19c11ce0a1825b70b873",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "dates_without_records_within_span"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "b664028dac2c2b174f51": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5d1992da0621d8ad1363",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Overview Missing Line Records"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "c1b70c971cb105a2c384": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "48d7978fb5b000d26b5a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "resource_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e9e84829c3bb00d60630",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "raw_sha256"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "cc160530764c8457a40c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d897834e349e46569d54": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c2516f72540b3d975869",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "FactMonth",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Comparison": {
+                            "ComparisonKind": 1,
+                            "Left": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "s"
+                                  }
+                                },
+                                "Property": "Line Incidents"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "0L"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Line Incidents"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ea648eb7612600397733",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimLine"
+                        }
+                      },
+                      "Property": "raw_line"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimLine"
+                        }
+                      },
+                      "Property": "raw_line"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "db8dca8c58e459a91767": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "dba5faad9b64fee526aa": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "e18de893ca8267e97e29": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9182509d19c9f339f90f",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "s",
+                        "Entity": "FactMonth",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Comparison": {
+                            "ComparisonKind": 1,
+                            "Left": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "s"
+                                  }
+                                },
+                                "Property": "Code Incidents"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "0L"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactMonth"
+                        }
+                      },
+                      "Property": "Code Incidents"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f6da0f82eb073871dd0a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCode"
+                        }
+                      },
+                      "Property": "code_display_label"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCode"
+                        }
+                      },
+                      "Property": "code_display_label"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ea8cd1f83a535405e4e7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7b172547a5289d80310a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMonth"
+                        }
+                      },
+                      "Property": "month_label"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMonth"
+                        }
+                      },
+                      "Property": "month_label"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "ec51b3dce11049f18729": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "ef50605b5562268ddb15": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "18f8e49893b3451743ed",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "first_observed_date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "92067780694d2c454564",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "last_observed_date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0c6848108bda7b5268c5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimMode"
+                        }
+                      },
+                      "Property": "observed_dates"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "f285148549470ac510d6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d04b2ef55e0120bd0170",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ReportingGaps"
+                        }
+                      },
+                      "Property": "calendar_date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

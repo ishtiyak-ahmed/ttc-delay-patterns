@@ -1,0 +1,63 @@
+table DimDurationBand
+	lineageTag: d3510f69-f19f-5b0c-956f-d08a0389498c
+
+	column duration_band
+		dataType: string
+		lineageTag: e309c06f-2d54-597c-a34b-11392953fb3b
+		summarizeBy: none
+		sourceColumn: duration_band
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: 8f6c00b2-ed9f-5ae3-8540-7c2c82dbd989
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column is_over60
+		dataType: int64
+		isHidden
+		lineageTag: 8e3fd341-5d64-5ffd-8247-12f6f7c8e58f
+		summarizeBy: none
+		sourceColumn: is_over60
+
+	column is_zero
+		dataType: int64
+		isHidden
+		lineageTag: dd518974-ef8f-54c8-b414-2b8b7910c713
+		summarizeBy: none
+		sourceColumn: is_zero
+
+	column is_duration_eligible
+		dataType: int64
+		isHidden
+		lineageTag: 80ebb96a-3f3c-54b3-af55-2e695cce8aa6
+		summarizeBy: none
+		sourceColumn: is_duration_eligible
+
+	column duration_band_label
+		dataType: string
+		lineageTag: b336bfb5-1394-510a-8c10-d99842532f15
+		summarizeBy: none
+		sourceColumn: duration_band_label
+		sortByColumn: sort_order
+
+	partition DimDurationBand = m
+		mode: import
+		source =
+				let
+				    Imported = ReadTtcCsv("dim_duration_band.csv", {
+				    {"duration_band", type text},
+				    {"sort_order", Int64.Type},
+				    {"is_over60", Int64.Type},
+				    {"is_zero", Int64.Type},
+				    {"is_duration_eligible", Int64.Type}
+				}),
+				    Labels = [#"zero"="0 minutes", #"positive_0_to_5"="More than 0–5", #"over_5_to_15"="More than 5–15", #"over_15_to_30"="More than 15–30", #"over_30_to_60"="More than 30–60", #"over_60_to_120"="More than 60–120", #"over_120"="More than 120", #"unavailable_or_ineligible"="Unavailable / ineligible"],
+				    Display = Table.AddColumn(Imported, "duration_band_label", each Record.Field(Labels, [duration_band]), type text)
+				in
+				    Display
+
+	annotation PBI_ResultType = Table
+

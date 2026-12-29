@@ -1,0 +1,41 @@
+table DimLine
+	lineageTag: 4c378291-c6b7-560e-ba47-eaf598df70b6
+
+	column line_key
+		dataType: string
+		isHidden
+		lineageTag: 02308eff-33e6-545f-bc3f-0ac76c744512
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: c0122467-afd6-5ee3-b754-1edae4057af6
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column category_eligible
+		dataType: int64
+		lineageTag: c865fed4-f3ee-58cc-8918-78dc4b728af7
+		summarizeBy: none
+		sourceColumn: category_eligible
+
+	column raw_line
+		dataType: string
+		lineageTag: e92fc437-3cf3-5168-b22f-7318c45bd171
+		summarizeBy: none
+		sourceColumn: raw_line
+
+	partition DimLine = m
+		mode: import
+		source =
+				ReadTtcCsv("dim_line.csv", {
+				    {"line_key", type text},
+				    {"source_mode", type text},
+				    {"category_eligible", Int64.Type},
+				    {"raw_line", type text}
+				})
+
+	annotation PBI_ResultType = Table
+

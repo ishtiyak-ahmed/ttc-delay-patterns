@@ -361,9 +361,12 @@ IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(S
 // Format: #,0
 // Verification: Bus all months = 7722
 Union Incidents =
-VAR Cells = CALCULATETABLE(FactDuration, REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]))
-VAR UnionCells = FILTER(Cells, FactDuration[is_bus_mfdv] = 1 || FactDuration[duration_band] IN {"over_60_to_120", "over_120"})
-RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", SUMX(UnionCells, FactDuration[recorded_incidents]))
+VAR MfdvValue = [MFDV Incidents]
+VAR LongValue = [Long Incidents]
+VAR OverlapValue = [Overlap Incidents]
+RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus",
+    IF(ISBLANK(MfdvValue) && ISBLANK(LongValue), BLANK(),
+        MfdvValue + LongValue - OverlapValue))
 
 // Fact: FactDuration
 // Filters/restrictions: Band/cohort numerator; denominator clears both and retains mode/month
@@ -412,9 +415,12 @@ IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(S
 // Format: #,0
 // Verification: Bus all months = 947874
 Union Minutes =
-VAR Cells = CALCULATETABLE(FactDuration, REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]))
-VAR UnionCells = FILTER(Cells, FactDuration[is_bus_mfdv] = 1 || FactDuration[duration_band] IN {"over_60_to_120", "over_120"})
-RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", SUMX(UnionCells, FactDuration[recorded_delay_minutes]))
+VAR MfdvValue = [MFDV Minutes]
+VAR LongValue = [Long Minutes]
+VAR OverlapValue = [Overlap Minutes]
+RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus",
+    IF(ISBLANK(MfdvValue) && ISBLANK(LongValue), BLANK(),
+        MfdvValue + LongValue - OverlapValue))
 
 // Fact: FactMonth
 // Filters/restrictions: Mode/month only; guarded overview contexts
@@ -422,10 +428,23 @@ RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", SUMX
 // Verification: LRT full selection: 2025-12-07 to 2026-08-31; 267 observed dates
 Coverage Note =
 VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
-VAR FirstDate = MIN(FactMonth[first_observed_date])
-VAR LastDate = MAX(FactMonth[last_observed_date])
-RETURN IF(NOT [_Allow Overview], "Unsupported category filter: clear selection.",
-    IF(NOT HASONEVALUE(DimMode[source_mode]), "Multiple modes: unequal reporting coverage; counts are inventory, not reliability.",
-       IF(ISBLANK(FirstDate), "No selected reporting rows; do not interpret as zero-delay service.",
-          ModeValue & ": " & FORMAT(FirstDate,"yyyy-MM-dd") & " to " & FORMAT(LastDate,"yyyy-MM-dd") &
-          "; " & FORMAT([Overview Observed Dates],"#,0") & " observed dates. Coverage is not service exposure.")))
+VAR FirstObservedDate = MIN(FactMonth[first_observed_date])
+VAR LastObservedDate = MAX(FactMonth[last_observed_date])
+RETURN
+IF(
+    NOT [_Allow Overview],
+    "Unsupported category filter: clear selection.",
+    IF(
+        NOT HASONEVALUE(DimMode[source_mode]),
+        "Multiple modes: unequal reporting coverage; counts are inventory, not reliability.",
+        IF(
+            ISBLANK(FirstObservedDate),
+            "No selected reporting rows; do not interpret as zero-delay service.",
+            ModeValue & ": " &
+            FORMAT(FirstObservedDate, "yyyy-MM-dd") & " to " &
+            FORMAT(LastObservedDate, "yyyy-MM-dd") & "; " &
+            FORMAT([Overview Observed Dates], "#,0") &
+            " observed dates. Coverage is not service exposure."
+        )
+    )
+)

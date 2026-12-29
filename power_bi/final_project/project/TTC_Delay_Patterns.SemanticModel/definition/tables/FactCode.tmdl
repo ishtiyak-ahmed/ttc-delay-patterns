@@ -1,0 +1,108 @@
+table FactCode
+	lineageTag: d79d4617-292b-5a92-b5d5-ece5b500472b
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: c9b36217-c40e-57f5-a9c0-0a1891f13334
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 6850ef23-2a3a-5608-901f-b244dd5d954a
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column code_key
+		dataType: string
+		isHidden
+		lineageTag: d3b9a0bd-1650-56f6-88d5-1c2507519756
+		summarizeBy: none
+		sourceColumn: code_key
+
+	column recorded_incidents
+		dataType: int64
+		isHidden
+		lineageTag: dc2bbe03-2e1f-5b27-a6d9-3cee7ab3cc1a
+		summarizeBy: none
+		sourceColumn: recorded_incidents
+
+	column duration_eligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 0808e667-2d61-5be1-a3fb-9b4b51ddabaa
+		summarizeBy: none
+		sourceColumn: duration_eligible_incidents
+
+	column duration_ineligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: ca8c3f83-7d6c-59bc-a3ab-a65cfc47fdb3
+		summarizeBy: none
+		sourceColumn: duration_ineligible_incidents
+
+	column recorded_delay_minutes
+		dataType: double
+		isHidden
+		lineageTag: ccdc8aac-f6d6-5914-bdf6-ae58e02180cf
+		summarizeBy: none
+		sourceColumn: recorded_delay_minutes
+
+	column zero_minute_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 279438a8-d494-5855-971f-9e526b4e6129
+		summarizeBy: none
+		sourceColumn: zero_minute_incidents
+
+	column category_observed_dates
+		dataType: int64
+		isHidden
+		lineageTag: 37d4392c-6ceb-5ac7-b6b9-8210cf9f2e0c
+		summarizeBy: none
+		sourceColumn: category_observed_dates
+
+	column category_first_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: be94d20b-a9d8-59c4-b59c-07754402c98f
+		summarizeBy: none
+		sourceColumn: category_first_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category_last_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: da5f2a0d-d177-5231-a272-c64b1ba41b27
+		summarizeBy: none
+		sourceColumn: category_last_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactCode = m
+		mode: import
+		source =
+				ReadTtcCsv("fact_code.csv", {
+				    {"source_mode", type text},
+				    {"month_start", type date},
+				    {"code_key", type text},
+				    {"recorded_incidents", Int64.Type},
+				    {"duration_eligible_incidents", Int64.Type},
+				    {"duration_ineligible_incidents", Int64.Type},
+				    {"recorded_delay_minutes", type number},
+				    {"zero_minute_incidents", Int64.Type},
+				    {"category_observed_dates", Int64.Type},
+				    {"category_first_date", type date},
+				    {"category_last_date", type date}
+				})
+
+	annotation PBI_ResultType = Table
+

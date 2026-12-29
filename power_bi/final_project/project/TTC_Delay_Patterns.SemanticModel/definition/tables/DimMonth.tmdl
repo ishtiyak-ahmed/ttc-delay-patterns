@@ -1,0 +1,45 @@
+table DimMonth
+	lineageTag: 83e70cda-5afa-5ae6-82a7-64334895d73b
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d198daaf-cf62-52bf-9834-fe8e9c9aa633
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_label
+		dataType: string
+		lineageTag: 80615ebd-3e60-5811-b575-57b11fab75af
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+	column year
+		dataType: int64
+		isHidden
+		lineageTag: 30e0d53e-55ad-5a1a-b71c-b91feca99bfc
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		isHidden
+		lineageTag: c358d509-f0d9-5738-b159-32ea6d3a69e1
+		summarizeBy: none
+		sourceColumn: month_number
+
+	partition DimMonth = m
+		mode: import
+		source =
+				ReadTtcCsv("dim_month.csv", {
+				    {"month_start", type date},
+				    {"month_label", type text},
+				    {"year", Int64.Type},
+				    {"month_number", Int64.Type}
+				})
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL_SCHEMA_COVERAGE_PRESERVED_DESKTOP_SOURCE",
+  "passed": 10,
+  "unavailable_exact_schema_documents": 74,
+  "schema_differences": [
+    {
+      "file": "TTC_Delay_Patterns.Report/definition/bookmarks/1a51d4de78ca88e68661.bookmark.json",
+      "error": "Additional properties are not allowed ('preserveNewVisualVisibility' was unexpected)",
+      "path": [
+        "options"
+      ]
+    },
+    {
+      "file": "TTC_Delay_Patterns.Report/definition/bookmarks/fd2855f70c7c97011980.bookmark.json",
+      "error": "Additional properties are not allowed ('preserveNewVisualVisibility' was unexpected)",
+      "path": [
+        "options"
+      ]
+    },
+    {
+      "file": "TTC_Delay_Patterns.Report/definition/bookmarks/92e012ebdb5d7805c02b.bookmark.json",
+      "error": "Additional properties are not allowed ('preserveNewVisualVisibility' was unexpected)",
+      "path": [
+        "options"
+      ]
+    }
+  ],
+  "unavailable_schema_urls": [
+    "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json"
+  ],
+  "note": "The user-confirmed Windows-saved project is preserved. No unsupported down-version substitution or field deletion was made to force schema success. Structural/bookmark/hash and official model checks are separate."
+}

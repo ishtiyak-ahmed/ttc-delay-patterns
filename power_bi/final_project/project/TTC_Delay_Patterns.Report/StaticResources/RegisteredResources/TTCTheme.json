@@ -1,0 +1,32 @@
+{
+  "name": "TTC Report",
+  "dataColors": [
+    "#C8102E",
+    "#202B38",
+    "#E16B7C",
+    "#94435C",
+    "#C4768D",
+    "#3C1B2A",
+    "#7B5365"
+  ],
+  "background": "#EAF0F4",
+  "foreground": "#202B38",
+  "tableAccent": "#35658D",
+  "textClasses": {
+    "label": {
+      "fontFace": "Arial",
+      "fontSize": 10,
+      "color": "#202B38"
+    },
+    "title": {
+      "fontFace": "Arial",
+      "fontSize": 15,
+      "color": "#202B38"
+    },
+    "callout": {
+      "fontFace": "Arial",
+      "fontSize": 28,
+      "color": "#202B38"
+    }
+  }
+}

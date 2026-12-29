@@ -1,3 +1,5 @@
+> **Current report status:** the actual Windows-saved final project is implemented and owner-validated. Use [the final project guide](../power_bi/final_project/README.md) to open it; do not rebuild it from the dated manual handoff below. [The final integration audit](../website/docs/final-publication-integration.md) distinguishes owner-confirmed Windows results from programmatic checks. The original dated specification, invariants and milestone checklist below are preserved as historical evidence.
+
 # Power BI Desktop implementation — Task 6.1
 
 Prepared 2026-10-22. Build **TTC Delay Patterns: Why Incident Frequency and Recorded Duration Tell Different Stories** from the verified `milestone5-v1` bundle. Deliverables here are import expressions, measures and exact visual/validation instructions. No PBIX is generated. Power Query evaluation, DAX compilation and visual interactions are **pending Windows Desktop execution**. Local checks verified actual CSV schemas, values, checksums and expected arithmetic; they are not a substitute for Desktop testing.

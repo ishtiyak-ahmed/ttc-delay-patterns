@@ -4,7 +4,7 @@
 
 An end-to-end analysis of Toronto Transit Commission delay records, built with Python, SQLite and SQL, with verified Power BI reporting assets and an independently buildable case-study website.
 
-> When, where, and how do recorded TTC delays recur—and what changes when we examine both incident frequency and recorded delay duration?
+> What changes when recorded TTC delays are examined through duration rather than incident frequency alone?
 
 A count leaderboard can emphasize frequent short or zero-minute records while overlooking a smaller population contributing much more recorded duration. This project compares those measures while preserving source values, snapshot identity and uncertainty. Records are not independently verified unique disruptions; recorded minutes are not passenger-minutes or network-wide impact.
 
@@ -12,6 +12,7 @@ A count leaderboard can emphasize frequent short or zero-minute records while ov
 
 | Verified finding | What it demonstrates |
 | --- | --- |
+| **Bus diversion-coded MFDV:** 7,288 / 102,257 records (**7.13%**) account for 871,387 / 2,163,102 recorded minutes (**40.28%**). | Recorded-minute rank #1 in all 20 months, versus frequency rank #1 in two. |
 | **Bus:** 4,209 / 102,257 incidents (**4.12%**) exceed 60 minutes, contributing 853,656 / 2,163,102 minutes (**39.46%**). | Duration is concentrated among relatively few records. |
 | **Subway:** 29,669 / 45,475 records (**65.24%**) report zero minutes. | Frequency and duration answer different questions; a recorded zero is retained, not treated as missing. |
 | **Bus codes:** MFDV has **7,288 incidents / 871,387 minutes**; EFO has **18,178 incidents / 251,714 minutes**. | The more frequent category is not necessarily the largest contributor to minutes. |
@@ -62,7 +63,8 @@ references/           Immutable official dictionaries and provenance
 reports/              Historical and current verification / analytical evidence
 docs/                 Contracts, architecture and documentation index
 data/provenance/      Tracked acquisition records
-results/power_bi/     Approved ten CSVs, typed results and manifest
+results/power_bi/      Approved ten CSVs, typed results and manifest
+power_bi/final_project/ Windows-saved PBIP/TMDL/PBIR report and source validation
 website/              Standalone application, full narrative and chart evidence
 ```
 
@@ -83,7 +85,7 @@ python3 -B -m unittest discover -s tests -v
 python3 -B scripts/export_website_evidence.py --check
 ```
 
-**A fresh clone does not contain raw CSVs or SQLite databases.** The checked-in website evidence and Power BI bundle can be reviewed without them. Tests use offline fixtures and checked-in evidence; they need neither the raw snapshots nor network access. The current suite has **79 passing tests: 76 analytical/enrichment tests and three website-adapter tests**.
+**A fresh clone does not contain raw CSVs or SQLite databases.** The checked-in website evidence and Power BI bundle can be reviewed without them. Tests use offline fixtures and checked-in evidence; they need neither the raw snapshots nor network access. The current publication source has **94 passing tests** covering pipeline invariants, evidence projections, the final Power BI source and authentic captures. See the [release verification record](website/docs/release_readiness.md) for executed results; older test totals remain historical checkpoints.
 
 <details>
 <summary><strong>Rebuild the frozen analysis when the original four raw snapshots are available</strong></summary>
@@ -123,7 +125,7 @@ python3 -B scripts/acquire_subway_tracer.py --mode subway
 
 The existing parameterized acquisition script also accepts `bus`, `streetcar` and `lrt`. It resolves the selected resource from `source_manifest.json`, verifies TLS with certifi and writes a new timestamped snapshot/provenance pair. This is **not** a command to reproduce the frozen results or promote a new snapshot. Review coverage, schema and revised content before explicit selection. Do not run `discover_metadata.py` merely to rebuild old results: it refreshes the comprehensive catalog manifest.
 
-The acquisition command was inspected, not executed in the website task. Its optional producer-side privacy cleanup is deferred; review new provenance before tracking it. There is no scheduled update service.
+Review newly generated provenance for portable paths before tracking it. Acquisition/profiling producer-side path cleanup is a separate maintenance task; there is no scheduled update service.
 
 </details>
 
@@ -140,7 +142,7 @@ npm run build
 npm run dev
 ```
 
-Vite prints the local URL. The standalone production output is `website/dist/`. Vercel configuration is documented in [website/README.md](website/README.md); **no site is deployed yet**. Updating chart evidence is an explicit read-only Python projection before committing a new reviewed bundle, not a deployment step.
+Vite prints the local URL. The standalone production output is `website/dist/`. Vercel configuration is documented in [website/README.md](website/README.md); the existing production site is [TTC Delay Patterns](https://ttc-delay-patterns.vercel.app/). The [release workflow](website/docs/release_readiness.md) separates feature-branch previews from approved production promotion. Updating chart evidence is an explicit read-only Python projection before committing a new reviewed bundle, not a deployment step.
 
 ## Quality and reporting status
 
@@ -148,12 +150,12 @@ Raw fields remain recoverable through snapshot and row identity. **770 records i
 
 Mode-specific official dictionaries describe **165,124 / 176,004 records (93.82%)** after 56 checksum-bound, reversible en-dash recoveries. Original dictionary bytes and source typos remain intact. The 137 unresolved dimension entries use readable `Description unavailable` labels without invented meanings. [Recovery evidence](reports/code_description_encoding_recovery.md) · [display fallback](reports/code_display_fallback.md).
 
-The [Power BI contract](docs/power_bi_data_contract.md) specifies ten tables and thirteen relationships; [54 DAX definitions](power_bi/measures.dax), [Power Query imports](power_bi/import_queries.pq), [validation queries](power_bi/validation_queries.dax) and [Desktop instructions](docs/power_bi_desktop_build.md) are included. The author previously reported Desktop model validation complete. No PBIX, screenshots or public dashboard URL are supplied here, so this repository does not independently verify publication. Historical build notes retain their original status.
+The [Power BI contract](docs/power_bi_data_contract.md) specifies ten tables and thirteen relationships. The current [Windows-saved final project](power_bi/final_project/README.md) preserves the owner's actual report, three functioning Reset bookmarks, 54 validated measures and the presentation-only duration label. Its ExportFolder parameter is intentionally empty; configure it to the local approved `results/power_bi` directory before refresh. Original report/bookmark/resource bytes are retained and caches are excluded. [Canonical DAX](power_bi/measures.dax) matches the owner-saved definitions; the existing [Power Query import templates](power_bi/import_queries.pq) and [validation queries](power_bi/validation_queries.dax) remain available. Owner-confirmed Windows validation is distinguished from local programmatic checks in the [final integration record](website/docs/final-publication-integration.md). The original captures are included in the case study; no public embedded Power BI URL is claimed.
 
 ## Read further
 
-- [Complete case-study source and local/deployment instructions](website/README.md) — public website URL pending.
-- [Content coverage and editorial review](website/docs/content-coverage.md).
+- [Complete case-study source and local/deployment instructions](website/README.md) — includes the current production URL and local publication instructions.
+- [Publication content and evidence coverage](website/docs/publication-coverage.md); earlier coverage records remain preserved.
 - [Cleaning rules](docs/cleaning_validation_rules.md) · [snapshot versioning](docs/snapshot_versioning.md).
 - [Core findings](reports/core_analytical_findings.md) · [temporal persistence](reports/temporal_persistence_evidence.md).
 

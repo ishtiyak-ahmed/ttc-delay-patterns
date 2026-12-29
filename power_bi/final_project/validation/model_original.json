@@ -1,0 +1,22 @@
+{
+  "status": "PASS: TTC official metadata parsing and roundtrip",
+  "packageVersion": "19.120.4",
+  "assemblyVersion": "19.120.4.0",
+  "compatibilityLevel": 1606,
+  "tables": 10,
+  "columns": 89,
+  "measures": 54,
+  "relationships": 13,
+  "importPartitions": 10,
+  "sharedExpressions": 2,
+  "originalDaxExpressionsIdentical": true,
+  "originalMExpressionsIdentical": true,
+  "activeSingleDirectionOneToMany": true,
+  "roundtripMetadataIdentical": true,
+  "metadataSha256": "f61668a725e1c026dfd0b4c8f926a7fa04beb984be6b326277d33d98046858a8",
+  "dataLoaded": false,
+  "daxExecuted": false,
+  "powerQueryExecuted": false,
+  "powerBiDesktopOpened": false,
+  "note": "Offline Microsoft metadata parse/round-trip only; no local DAX/M or Desktop execution. Final Windows runtime results are separately owner-confirmed."
+}
