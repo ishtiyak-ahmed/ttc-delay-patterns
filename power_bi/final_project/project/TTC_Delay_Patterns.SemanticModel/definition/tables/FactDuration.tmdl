@@ -1,0 +1,86 @@
+table FactDuration
+	lineageTag: ae7ac7d3-ce9f-5860-b19c-a06aab247f21
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: a4b90840-db62-55c1-b52f-ddd22d78ae68
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 170042db-0e8d-5c58-a7dc-65abb3117839
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column duration_band
+		dataType: string
+		isHidden
+		lineageTag: a4796ec5-dd9a-5063-8451-4a5154fc4a7f
+		summarizeBy: none
+		sourceColumn: duration_band
+
+	column is_bus_mfdv
+		dataType: int64
+		isHidden
+		lineageTag: 78044140-5023-548c-bc00-dd096179353e
+		summarizeBy: none
+		sourceColumn: is_bus_mfdv
+
+	column recorded_incidents
+		dataType: int64
+		isHidden
+		lineageTag: d29964bc-fd93-5229-9deb-09e4a3cb5b74
+		summarizeBy: none
+		sourceColumn: recorded_incidents
+
+	column duration_eligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: fab17b90-4a19-5932-896e-0f2c8eaa9985
+		summarizeBy: none
+		sourceColumn: duration_eligible_incidents
+
+	column duration_ineligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 1a6eadfe-80aa-54db-a771-4b81fe44053d
+		summarizeBy: none
+		sourceColumn: duration_ineligible_incidents
+
+	column recorded_delay_minutes
+		dataType: double
+		isHidden
+		lineageTag: 0cd4c205-80c8-560c-8586-e111a327d4dc
+		summarizeBy: none
+		sourceColumn: recorded_delay_minutes
+
+	column zero_minute_incidents
+		dataType: int64
+		isHidden
+		lineageTag: a962ce97-034d-586b-926f-65cb84b7cd87
+		summarizeBy: none
+		sourceColumn: zero_minute_incidents
+
+	partition FactDuration = m
+		mode: import
+		source =
+				ReadTtcCsv("fact_duration.csv", {
+				    {"source_mode", type text},
+				    {"month_start", type date},
+				    {"duration_band", type text},
+				    {"is_bus_mfdv", Int64.Type},
+				    {"recorded_incidents", Int64.Type},
+				    {"duration_eligible_incidents", Int64.Type},
+				    {"duration_ineligible_incidents", Int64.Type},
+				    {"recorded_delay_minutes", type number},
+				    {"zero_minute_incidents", Int64.Type}
+				})
+
+	annotation PBI_ResultType = Table
+

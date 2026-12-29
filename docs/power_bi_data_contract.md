@@ -1,3 +1,5 @@
+> **Current report status:** the actual Windows-saved final project is implemented and owner-validated. Use [the final project guide](../power_bi/final_project/README.md) to open it; do not rebuild it from the dated manual handoff below. [The final integration audit](../website/docs/final-publication-integration.md) distinguishes owner-confirmed Windows results from programmatic checks. The original dated specification, invariants and milestone checklist below are preserved as historical evidence.
+
 # Final Power BI data contract — Milestone 5
 
 **TTC Delay Patterns: Why Incident Frequency and Recorded Duration Tell Different Stories.** Contract `milestone5-v1`, prepared 2026-10-21. This is a verified data/model handoff, not an implemented Power BI report. The narrative emphasizes recorded-minute concentration, differences in frequency/duration rankings, and monthly persistence or variation. Engineering provides the reproducible evidence behind those claims.

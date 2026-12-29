@@ -1,0 +1,4 @@
+EVALUATE CALCULATETABLE(
+    ROW("Overview guard", [Overview Incidents], "Code count", [Code Incidents], "Line guard", [Line Incidents]),
+    DimMode[source_mode]="bus", DimCode[raw_code]="MFDV")
+// Expected: BLANK,7288,BLANK. Generic Code slicer must not drive duration/line/overview.

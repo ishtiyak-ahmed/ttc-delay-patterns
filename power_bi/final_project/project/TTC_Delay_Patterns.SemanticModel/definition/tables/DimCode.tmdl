@@ -1,0 +1,55 @@
+table DimCode
+	lineageTag: d72af3a4-ef32-559e-99da-750cd33c2680
+
+	column code_key
+		dataType: string
+		isHidden
+		lineageTag: dee65968-ce83-55cb-86b6-de21a7a85be3
+		summarizeBy: none
+		sourceColumn: code_key
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: 1726e806-1181-5d7c-b893-cfa444506c9d
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column category_eligible
+		dataType: int64
+		lineageTag: 863cdc48-2145-5701-88ab-36f668ba0f37
+		summarizeBy: none
+		sourceColumn: category_eligible
+
+	column raw_code
+		dataType: string
+		lineageTag: a433c075-6263-593c-b25b-f785216cb37b
+		summarizeBy: none
+		sourceColumn: raw_code
+
+	column code_description
+		dataType: string
+		lineageTag: cfee6c9b-ad05-5451-8560-c395593df70f
+		summarizeBy: none
+		sourceColumn: code_description
+
+	column code_display_label
+		dataType: string
+		lineageTag: b2f55412-f580-52fc-b79e-0f3987b3b88a
+		summarizeBy: none
+		sourceColumn: code_display_label
+
+	partition DimCode = m
+		mode: import
+		source =
+				ReadTtcCsv("dim_code.csv", {
+				    {"code_key", type text},
+				    {"source_mode", type text},
+				    {"category_eligible", Int64.Type},
+				    {"raw_code", type text},
+				    {"code_description", type text},
+				    {"code_display_label", type text}
+				})
+
+	annotation PBI_ResultType = Table
+

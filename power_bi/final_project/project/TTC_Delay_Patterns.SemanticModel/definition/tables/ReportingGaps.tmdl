@@ -1,0 +1,41 @@
+table ReportingGaps
+	lineageTag: 1441585a-f21e-567c-9b62-bc65782b58e1
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: c373c2cd-3075-5792-8032-eb6f6fdd469f
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 8beda442-0985-5f75-bc70-997b7a09fb1f
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: eece82e8-4a99-54c7-8f91-aff4ede349d6
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition ReportingGaps = m
+		mode: import
+		source =
+				ReadTtcCsv("reporting_gaps.csv", {
+				    {"source_mode", type text},
+				    {"month_start", type date},
+				    {"calendar_date", type date}
+				})
+
+	annotation PBI_ResultType = Table
+

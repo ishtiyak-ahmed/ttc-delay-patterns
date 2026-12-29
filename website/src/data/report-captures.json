@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "page": "Frequency vs. Duration",
+    "file": "01-frequency-duration.webp",
+    "verified": true,
+    "sourceCheckpoint": "Windows-saved final project a876b3988dac",
+    "width": 2048,
+    "height": 1170,
+    "alt": "Bus, all reporting months January 2025–August 2026. Recorded incidents 102,257; recorded delay minutes 2,163,102; zero-minute share 12.69%; average minutes 21.15. Native duration-band comparison and monthly count/minute trends.",
+    "caption": "Authentic owner-supplied capture · Bus · All reporting months (January 2025–August 2026). Original 2048×1170 WebP preserved without cropping or resampling. Static capture; not an embedded interactive report.",
+    "source_file": "image(20261229-145355).webp",
+    "sha256": "99495bdf5486abc6cf8eda80748e5169c821a56f88ecdc1a10029d907e371001",
+    "source_archive_sha256": "a876b3988dac4c2c798a25f282f66bdf6f16d1272ce151cf00f4245c933522ef"
+  },
+  {
+    "id": 2,
+    "page": "Concentration & Persistence",
+    "file": "02-concentration-persistence.webp",
+    "verified": true,
+    "sourceCheckpoint": "Windows-saved final project a876b3988dac",
+    "width": 2048,
+    "height": 1169,
+    "alt": "Bus, all reporting months January 2025–August 2026. Diversion-coded records represent 7.13% of records and 40.28% of minutes; minute leadership 20 of 20 months, frequency leadership 2 of 20. Category ranks, connected monthly series and overlap/union cohort values.",
+    "caption": "Authentic owner-supplied capture · Bus · All reporting months (January 2025–August 2026). Original 2048×1169 WebP preserved without cropping or resampling. Static capture; not an embedded interactive report.",
+    "source_file": "image(20261229-145414).webp",
+    "sha256": "7dd50b9d19360631f054c0547f2c34100c3014308925a430a0602e26afef7604",
+    "source_archive_sha256": "a876b3988dac4c2c798a25f282f66bdf6f16d1272ce151cf00f4245c933522ef"
+  },
+  {
+    "id": 3,
+    "page": "Explore & Data Quality",
+    "file": "03-explore-quality.webp",
+    "verified": true,
+    "sourceCheckpoint": "Windows-saved final project a876b3988dac",
+    "width": 2048,
+    "height": 1169,
+    "alt": "Bus, all reporting months January 2025–August 2026. Independent code and line panels, official descriptions and unavailable-description labels, full-snapshot coverage of 608 observed dates, missing-label counts and source provenance.",
+    "caption": "Authentic owner-supplied capture · Bus · All reporting months (January 2025–August 2026). Original 2048×1169 WebP preserved without cropping or resampling. Static capture; not an embedded interactive report.",
+    "source_file": "image(20261229-145422).webp",
+    "sha256": "5cedc38553cfe9205fce0b6c785abdb01945328b730c08e16e764e5709df36c2",
+    "source_archive_sha256": "a876b3988dac4c2c798a25f282f66bdf6f16d1272ce151cf00f4245c933522ef"
+  }
+]

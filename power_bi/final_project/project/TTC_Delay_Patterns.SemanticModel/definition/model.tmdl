@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ExportFolder", "ReadTtcCsv", "DimMode", "DimMonth", "DimCode", "DimLine", "DimDurationBand", "FactMonth", "FactCode", "FactLine", "FactDuration", "ReportingGaps"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table DimCode
+ref table DimDurationBand
+ref table DimLine
+ref table DimMode
+ref table DimMonth
+ref table FactCode
+ref table FactDuration
+ref table FactLine
+ref table FactMonth
+ref table ReportingGaps
+
+ref cultureInfo en-US
+

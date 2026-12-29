@@ -71,12 +71,25 @@ credentials*.json
 .pbi/
 *.pbix.lock
 *.pbit.lock
-# Deliberate .pbix/.pbip/.pbit report deliverables remain eligible for later review.
+# The final report is inspectable PBIP source; Desktop binary copies stay local.
+*.pbix
+*.pbit
+*.abf
 
 # Independent case-study frontend: retain source, evidence and lockfile.
-/website/node_modules/
+/website/node_modules
 /website/dist/
 /website/.vercel/
 /website/coverage/
 /website/*.tsbuildinfo
 /website/.vite/
+
+# Desktop-generated Fabric binding metadata is local to the final report copy.
+/power_bi/final_project/project/**/.platform
+
+# Private review/transfer packages, backups and optional authoring build outputs
+*.zip
+/.private/
+/ttc-private-backups/
+/bi/validation/tmdl_parser/bin/
+/bi/validation/tmdl_parser/obj/

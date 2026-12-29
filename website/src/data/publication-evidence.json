@@ -1,0 +1,363 @@
+{
+  "source_bundle_manifest_sha256": "154f796dfeb2f41edb265422caa15fc4e8af513ab1ae7af3c5a962572fb87885",
+  "projection_version": "publication-v1",
+  "quality": {
+    "weekday_conflicts": 655,
+    "duplicate_candidate_records": 770,
+    "missing_line_incidents": 1777,
+    "missing_code_incidents": 1
+  },
+  "monthly_codes": [
+    {
+      "month_start": "2025-01-01",
+      "MFDV": {
+        "recorded_incidents": 278,
+        "recorded_delay_minutes": 24603,
+        "count_rank": 3,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 928,
+        "recorded_delay_minutes": 12655,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-02-01",
+      "MFDV": {
+        "recorded_incidents": 383,
+        "recorded_delay_minutes": 41775,
+        "count_rank": 5,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1041,
+        "recorded_delay_minutes": 14048,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-03-01",
+      "MFDV": {
+        "recorded_incidents": 292,
+        "recorded_delay_minutes": 40976,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1035,
+        "recorded_delay_minutes": 13735,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-04-01",
+      "MFDV": {
+        "recorded_incidents": 397,
+        "recorded_delay_minutes": 48836,
+        "count_rank": 2,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1105,
+        "recorded_delay_minutes": 14961,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-05-01",
+      "MFDV": {
+        "recorded_incidents": 389,
+        "recorded_delay_minutes": 46582,
+        "count_rank": 2,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1185,
+        "recorded_delay_minutes": 16114,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-06-01",
+      "MFDV": {
+        "recorded_incidents": 408,
+        "recorded_delay_minutes": 48810,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1166,
+        "recorded_delay_minutes": 15435,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-07-01",
+      "MFDV": {
+        "recorded_incidents": 373,
+        "recorded_delay_minutes": 44632,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1119,
+        "recorded_delay_minutes": 15287,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-08-01",
+      "MFDV": {
+        "recorded_incidents": 379,
+        "recorded_delay_minutes": 48534,
+        "count_rank": 3,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1171,
+        "recorded_delay_minutes": 15965,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-09-01",
+      "MFDV": {
+        "recorded_incidents": 362,
+        "recorded_delay_minutes": 40598,
+        "count_rank": 5,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1127,
+        "recorded_delay_minutes": 14778,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-10-01",
+      "MFDV": {
+        "recorded_incidents": 367,
+        "recorded_delay_minutes": 41649,
+        "count_rank": 5,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1100,
+        "recorded_delay_minutes": 14662,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-11-01",
+      "MFDV": {
+        "recorded_incidents": 358,
+        "recorded_delay_minutes": 36625,
+        "count_rank": 5,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1081,
+        "recorded_delay_minutes": 15020,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2025-12-01",
+      "MFDV": {
+        "recorded_incidents": 389,
+        "recorded_delay_minutes": 43075,
+        "count_rank": 3,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1266,
+        "recorded_delay_minutes": 18394,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2026-01-01",
+      "MFDV": {
+        "recorded_incidents": 442,
+        "recorded_delay_minutes": 57413,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1390,
+        "recorded_delay_minutes": 20052,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2026-02-01",
+      "MFDV": {
+        "recorded_incidents": 353,
+        "recorded_delay_minutes": 49481,
+        "count_rank": 5,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1213,
+        "recorded_delay_minutes": 17814,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2026-03-01",
+      "MFDV": {
+        "recorded_incidents": 326,
+        "recorded_delay_minutes": 28590,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 1175,
+        "recorded_delay_minutes": 16711,
+        "count_rank": 1,
+        "minute_rank": 2
+      }
+    },
+    {
+      "month_start": "2026-04-01",
+      "MFDV": {
+        "recorded_incidents": 292,
+        "recorded_delay_minutes": 31688,
+        "count_rank": 4,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 283,
+        "recorded_delay_minutes": 4086,
+        "count_rank": 5,
+        "minute_rank": 4
+      }
+    },
+    {
+      "month_start": "2026-05-01",
+      "MFDV": {
+        "recorded_incidents": 354,
+        "recorded_delay_minutes": 42934,
+        "count_rank": 2,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 237,
+        "recorded_delay_minutes": 3524,
+        "count_rank": 6,
+        "minute_rank": 6
+      }
+    },
+    {
+      "month_start": "2026-06-01",
+      "MFDV": {
+        "recorded_incidents": 415,
+        "recorded_delay_minutes": 45790,
+        "count_rank": 1,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 215,
+        "recorded_delay_minutes": 3269,
+        "count_rank": 6,
+        "minute_rank": 6
+      }
+    },
+    {
+      "month_start": "2026-07-01",
+      "MFDV": {
+        "recorded_incidents": 365,
+        "recorded_delay_minutes": 55483,
+        "count_rank": 2,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 167,
+        "recorded_delay_minutes": 2479,
+        "count_rank": 9,
+        "minute_rank": 8
+      }
+    },
+    {
+      "month_start": "2026-08-01",
+      "MFDV": {
+        "recorded_incidents": 366,
+        "recorded_delay_minutes": 53313,
+        "count_rank": 1,
+        "minute_rank": 1
+      },
+      "EFO": {
+        "recorded_incidents": 174,
+        "recorded_delay_minutes": 2725,
+        "count_rank": 5,
+        "minute_rank": 5
+      }
+    }
+  ],
+  "supporting_line_checks": {
+    "52 LAWRENCE WEST": {
+      "count_months_led": 6,
+      "minute_months_led": 2,
+      "minute_rank_min": 1,
+      "minute_rank_max": 16
+    },
+    "504 KING": {
+      "count_months_led": 9,
+      "minute_months_led": 11,
+      "minute_rank_min": 1,
+      "minute_rank_max": 4
+    }
+  },
+  "lrt_comparison": {
+    "EC": {
+      "full": {
+        "recorded_incidents": 2743,
+        "recorded_delay_minutes": 19256
+      },
+      "shared": {
+        "recorded_incidents": 2743,
+        "recorded_delay_minutes": 19256
+      }
+    },
+    "FW": {
+      "full": {
+        "recorded_incidents": 1808,
+        "recorded_delay_minutes": 19324
+      },
+      "shared": {
+        "recorded_incidents": 1072,
+        "recorded_delay_minutes": 10869
+      }
+    }
+  },
+  "figure_sha256": {
+    "pipeline.svg": "2b2f8f7771053d79d57532869611c8ec6cf35dbae119861825275d43fc092add",
+    "concentration.svg": "68dd29fd23b19d1567d018c346973ea2cea64911e65154c758d0a976a49f53e4",
+    "subway.svg": "47d8ba5d097a5acfae33764f8f67e56e30df81765b66d8d9d36768389cc35a44",
+    "persistence.svg": "e300ee1d6f8b937e7eabe4617a321ed3693faea8701c58b56bd95e17b11fd066",
+    "enrichment.svg": "f6afb7e46d47d16dd498aeb98f82a4ed2c53389ad5423e6219129acdc6daac55",
+    "grains.svg": "b51126063259cb6e743dca679e76ae1d64cf6200d73938b9143bcdbbdf590da9",
+    "semantic.svg": "bcfc88b4b638fe778e73bf84185ac74f1b06a9efa13a201f584db49c12a88c80"
+  },
+  "source_documents": {
+    "reports/temporal_persistence_evidence.md": "7c21f4ce9857e897c5b8e0d96d4fbb04cefded2b791c34e5716360f43eb86abc",
+    "reports/core_analytical_findings.md": "c47bc20a874c77735e79d2012c7f86d9a149bcaadc2304f67674306e33b4d286",
+    "docs/cleaning_validation_rules.md": "b74d7e5d3de7dcd77311f24b0977cf4c6b66fc2674bbb3cfc0bb7b90e38e47c8",
+    "reports/code_description_encoding_recovery.md": "74d853f1aec4a336e7a379ed2d4aede6ed72904cac214d7581ed8aafe9cdbba6"
+  }
+}

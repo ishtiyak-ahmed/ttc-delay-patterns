@@ -1,0 +1,430 @@
+table FactMonth
+	lineageTag: 0cd17500-fb8d-50f1-bda8-3e9bba9fdc0d
+
+	measure '_Allow Overview' = NOT ( ISFILTERED(DimCode) || ISFILTERED(DimLine) || ISFILTERED(DimDurationBand) || ISFILTERED(FactDuration[is_bus_mfdv]) )
+		isHidden
+		lineageTag: 730c56ef-a10f-5a0f-9c6f-97fd7e53daff
+
+	measure '_Allow Code' = HASONEVALUE(DimMode[source_mode]) && NOT ( ISFILTERED(DimLine) || ISFILTERED(DimDurationBand) || ISFILTERED(FactDuration[is_bus_mfdv]) )
+		isHidden
+		lineageTag: fcae4cfc-7641-586d-8dce-0ce44ef5b7df
+
+	measure '_Allow Line' = HASONEVALUE(DimMode[source_mode]) && NOT ( ISFILTERED(DimCode) || ISFILTERED(DimDurationBand) || ISFILTERED(FactDuration[is_bus_mfdv]) )
+		isHidden
+		lineageTag: 2ca9c417-904e-5aff-8c49-b644add83729
+
+	measure '_Allow Duration' = NOT ( ISFILTERED(DimCode) || ISFILTERED(DimLine) )
+		isHidden
+		lineageTag: 852a0b7e-bdd9-51d5-810e-ddf51de450d5
+
+	measure '_Mode Month Incidents' = SUM(FactMonth[recorded_incidents])
+		formatString: #,0
+		isHidden
+		lineageTag: 5fb88a09-a39e-5d5d-8995-a4d4e80ce3cf
+
+	measure '_Mode Month Minutes' = SUM(FactMonth[recorded_delay_minutes])
+		formatString: #,0
+		isHidden
+		lineageTag: 95673a95-1850-5b13-ae0f-20ce3c40207d
+
+	measure 'Overview Incidents' = IF([_Allow Overview], SUM(FactMonth[recorded_incidents]))
+		formatString: #,0
+		lineageTag: fe6f78ed-619a-5e86-ace9-4fd4c493cd25
+
+	measure 'Overview Minutes' = IF([_Allow Overview], SUM(FactMonth[recorded_delay_minutes]))
+		formatString: #,0
+		lineageTag: abe744cd-001f-55f4-a187-10c9355e31f7
+
+	measure 'Overview Eligible Records' = IF([_Allow Overview], SUM(FactMonth[duration_eligible_incidents]))
+		formatString: #,0
+		lineageTag: 3c2f7e44-99b2-5c6b-8a35-530c81107472
+
+	measure 'Overview Zero Records' = IF([_Allow Overview], SUM(FactMonth[zero_minute_incidents]))
+		formatString: #,0
+		lineageTag: 05e6c3ce-70fd-533a-a841-8ae4076f8f27
+
+	measure 'Overview Zero Share' = DIVIDE([Overview Zero Records], [Overview Eligible Records])
+		formatString: 0.00%
+		lineageTag: 9bc00415-07f7-55aa-b26a-388614760852
+
+	measure 'Overview Average Minutes' = DIVIDE([Overview Minutes], [Overview Eligible Records])
+		formatString: 0.00
+		lineageTag: 530593e7-02d0-5b4a-8d67-e89ff4f166f9
+
+	measure 'Code Incidents' = IF([_Allow Code], SUM(FactCode[recorded_incidents]))
+		formatString: #,0
+		lineageTag: 2057d1c1-b0c1-5cc1-830e-ec89efbbfc64
+
+	measure 'Code Minutes' = IF([_Allow Code], SUM(FactCode[recorded_delay_minutes]))
+		formatString: #,0
+		lineageTag: 9cb477a1-137b-57e8-ae1d-5bcc9ea01f6d
+
+	measure 'Code Eligible Records' = IF([_Allow Code], SUM(FactCode[duration_eligible_incidents]))
+		formatString: #,0
+		lineageTag: 9cf76acd-5fbf-5966-a1f2-aa389d4d5101
+
+	measure 'Code Zero Records' = IF([_Allow Code], SUM(FactCode[zero_minute_incidents]))
+		formatString: #,0
+		lineageTag: 4765d91c-a7fc-57ed-b5e4-e07b2042523a
+
+	measure 'Code Zero Share' = DIVIDE([Code Zero Records], [Code Eligible Records])
+		formatString: 0.00%
+		lineageTag: 5ef50b62-affc-53d4-af66-dd2627d76406
+
+	measure 'Code Average Minutes' = DIVIDE([Code Minutes], [Code Eligible Records])
+		formatString: 0.00
+		lineageTag: e958adca-73cb-543e-9f87-256cd7427eb3
+
+	measure 'Line Incidents' = IF([_Allow Line], SUM(FactLine[recorded_incidents]))
+		formatString: #,0
+		lineageTag: 9966d1c8-ffb5-5ed1-b8db-1f29e485e991
+
+	measure 'Line Minutes' = IF([_Allow Line], SUM(FactLine[recorded_delay_minutes]))
+		formatString: #,0
+		lineageTag: 67ad7fa9-f650-5c34-a70e-f2edcd1bfe2a
+
+	measure 'Line Eligible Records' = IF([_Allow Line], SUM(FactLine[duration_eligible_incidents]))
+		formatString: #,0
+		lineageTag: 49b2f919-ca9c-5631-9032-8b53d3f3dc22
+
+	measure 'Line Zero Records' = IF([_Allow Line], SUM(FactLine[zero_minute_incidents]))
+		formatString: #,0
+		lineageTag: daf6fdd1-2834-5ece-b963-3883b5c48c4c
+
+	measure 'Line Zero Share' = DIVIDE([Line Zero Records], [Line Eligible Records])
+		formatString: 0.00%
+		lineageTag: 96d50e40-7bb1-55f2-bdb7-1e6a3bf9e019
+
+	measure 'Line Average Minutes' = DIVIDE([Line Minutes], [Line Eligible Records])
+		formatString: 0.00
+		lineageTag: c280b63a-d173-513b-899d-4fb17d701e5f
+
+	measure 'Duration Incidents' = IF([_Allow Duration], SUM(FactDuration[recorded_incidents]))
+		formatString: #,0
+		lineageTag: cd87c066-4853-57b7-b0c7-ce170d981ceb
+
+	measure 'Duration Minutes' = IF([_Allow Duration], SUM(FactDuration[recorded_delay_minutes]))
+		formatString: #,0
+		lineageTag: 8312c98e-3eee-5c77-aaf5-d0db81d4fc80
+
+	measure 'Duration Eligible Records' = IF([_Allow Duration], SUM(FactDuration[duration_eligible_incidents]))
+		formatString: #,0
+		lineageTag: c020160f-5bbc-5bf5-a51a-7ecfd9de9466
+
+	measure 'Duration Zero Records' = IF([_Allow Duration], SUM(FactDuration[zero_minute_incidents]))
+		formatString: #,0
+		lineageTag: e2777213-4911-5abd-8682-7df4ac7620b1
+
+	measure 'Code Incidents Share' = DIVIDE([Code Incidents], [_Mode Month Incidents])
+		formatString: 0.00%
+		lineageTag: 705ab716-0ea9-5ffa-8f1f-0a771775ea7d
+
+	measure 'Code Minutes Share' = DIVIDE([Code Minutes], [_Mode Month Minutes])
+		formatString: 0.00%
+		lineageTag: 2c71eeb0-5c69-5927-a09c-374783abde05
+
+	measure 'Code Incident Rank' =
+			VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
+			VAR CurrentMembers = FILTER(VALUES(DimCode), DimCode[source_mode] = ModeValue && DimCode[category_eligible] = 1)
+			VAR CurrentValue = [Code Incidents]
+			VAR Candidates = FILTER(ALL(DimCode), DimCode[source_mode] = ModeValue && DimCode[category_eligible] = 1)
+			VAR Scored = ADDCOLUMNS(Candidates, "__Score",
+			    VAR CandidateKey = DimCode[code_key]
+			    RETURN CALCULATE(SUM(FactCode[recorded_incidents]), REMOVEFILTERS(DimCode), TREATAS({CandidateKey}, DimCode[code_key])) )
+			VAR Known = FILTER(Scored, NOT ISBLANK([__Score]))
+			RETURN IF([_Allow Code] && COUNTROWS(CurrentMembers) = 1 && NOT ISBLANK(CurrentValue),
+			    RANKX(Known, [__Score], CurrentValue, DESC, Skip))
+		formatString: 0
+		lineageTag: 9ac6413d-05e0-55d0-91a2-0ac4c4759739
+
+	measure 'Code Minute Rank' =
+			VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
+			VAR CurrentMembers = FILTER(VALUES(DimCode), DimCode[source_mode] = ModeValue && DimCode[category_eligible] = 1)
+			VAR CurrentValue = [Code Minutes]
+			VAR Candidates = FILTER(ALL(DimCode), DimCode[source_mode] = ModeValue && DimCode[category_eligible] = 1)
+			VAR Scored = ADDCOLUMNS(Candidates, "__Score",
+			    VAR CandidateKey = DimCode[code_key]
+			    RETURN CALCULATE(SUM(FactCode[recorded_delay_minutes]), REMOVEFILTERS(DimCode), TREATAS({CandidateKey}, DimCode[code_key])) )
+			VAR Known = FILTER(Scored, NOT ISBLANK([__Score]))
+			RETURN IF([_Allow Code] && COUNTROWS(CurrentMembers) = 1 && NOT ISBLANK(CurrentValue),
+			    RANKX(Known, [__Score], CurrentValue, DESC, Skip))
+		formatString: 0
+		lineageTag: eb2dbf00-dd61-5c53-959d-6d06bee41345
+
+	measure 'Line Incidents Share' = DIVIDE([Line Incidents], [_Mode Month Incidents])
+		formatString: 0.00%
+		lineageTag: 12054a6b-1ac7-514c-9926-484df93931c7
+
+	measure 'Line Minutes Share' = DIVIDE([Line Minutes], [_Mode Month Minutes])
+		formatString: 0.00%
+		lineageTag: 40285bc1-0e16-548c-9289-ac25cf80d4ad
+
+	measure 'Line Incident Rank' =
+			VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
+			VAR CurrentMembers = FILTER(VALUES(DimLine), DimLine[source_mode] = ModeValue && DimLine[category_eligible] = 1)
+			VAR CurrentValue = [Line Incidents]
+			VAR Candidates = FILTER(ALL(DimLine), DimLine[source_mode] = ModeValue && DimLine[category_eligible] = 1)
+			VAR Scored = ADDCOLUMNS(Candidates, "__Score",
+			    VAR CandidateKey = DimLine[line_key]
+			    RETURN CALCULATE(SUM(FactLine[recorded_incidents]), REMOVEFILTERS(DimLine), TREATAS({CandidateKey}, DimLine[line_key])) )
+			VAR Known = FILTER(Scored, NOT ISBLANK([__Score]))
+			RETURN IF([_Allow Line] && COUNTROWS(CurrentMembers) = 1 && NOT ISBLANK(CurrentValue),
+			    RANKX(Known, [__Score], CurrentValue, DESC, Skip))
+		formatString: 0
+		lineageTag: dca424ca-a133-5d7d-a88b-09a30d0e2e6e
+
+	measure 'Line Minute Rank' =
+			VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
+			VAR CurrentMembers = FILTER(VALUES(DimLine), DimLine[source_mode] = ModeValue && DimLine[category_eligible] = 1)
+			VAR CurrentValue = [Line Minutes]
+			VAR Candidates = FILTER(ALL(DimLine), DimLine[source_mode] = ModeValue && DimLine[category_eligible] = 1)
+			VAR Scored = ADDCOLUMNS(Candidates, "__Score",
+			    VAR CandidateKey = DimLine[line_key]
+			    RETURN CALCULATE(SUM(FactLine[recorded_delay_minutes]), REMOVEFILTERS(DimLine), TREATAS({CandidateKey}, DimLine[line_key])) )
+			VAR Known = FILTER(Scored, NOT ISBLANK([__Score]))
+			RETURN IF([_Allow Line] && COUNTROWS(CurrentMembers) = 1 && NOT ISBLANK(CurrentValue),
+			    RANKX(Known, [__Score], CurrentValue, DESC, Skip))
+		formatString: 0
+		lineageTag: bd1ee6c1-b403-5537-b4b4-b7b581635633
+
+	measure 'Overview Missing Code Records' = IF([_Allow Overview], SUM(FactMonth[missing_code_incidents]))
+		formatString: #,0
+		lineageTag: 12be3901-5ef5-5e68-a2ba-bf60574df302
+
+	measure 'Overview Missing Line Records' = IF([_Allow Overview], SUM(FactMonth[missing_line_incidents]))
+		formatString: #,0
+		lineageTag: 8e10f0a6-641c-5aad-be2a-12b8fd852dab
+
+	measure 'Overview Observed Dates' = IF([_Allow Overview] && HASONEVALUE(DimMode[source_mode]), SUM(FactMonth[observed_dates]))
+		formatString: #,0
+		lineageTag: 452d721b-cc52-5b65-8f26-f8e9376b72b0
+
+	measure 'Duration Incidents Share' = DIVIDE([Duration Incidents], CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: 763e1775-804e-5f31-b425-dec254e9a35b
+
+	measure 'Long Incidents' = IF([_Allow Duration], CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), DimDurationBand[is_over60] = 1))
+		formatString: #,0
+		lineageTag: a1a33d92-e802-513b-ae73-1aed27eaa732
+
+	measure 'Long Incidents Share' = DIVIDE([Long Incidents], CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: 64272acf-6416-5ff0-a879-1737bd25e553
+
+	measure 'MFDV Incidents' = IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), FactDuration[is_bus_mfdv] = 1))
+		formatString: #,0
+		lineageTag: b54ea596-ac8c-5c49-89d6-e9a654e639fd
+
+	measure 'MFDV Incidents Share' = DIVIDE([MFDV Incidents], CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: 895118ec-fa49-5bfe-a6a6-c92989308475
+
+	measure 'Overlap Incidents' = IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(SUM(FactDuration[recorded_incidents]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), FactDuration[is_bus_mfdv] = 1, DimDurationBand[is_over60] = 1))
+		formatString: #,0
+		lineageTag: 48eff69b-3f35-5de2-a607-45f2cf3efa5f
+
+	measure 'Union Incidents' =
+			VAR MfdvValue = [MFDV Incidents]
+			VAR LongValue = [Long Incidents]
+			VAR OverlapValue = [Overlap Incidents]
+			RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus",
+			    IF(ISBLANK(MfdvValue) && ISBLANK(LongValue), BLANK(),
+			        MfdvValue + LongValue - OverlapValue))
+		formatString: #,0
+		lineageTag: fa09d6a3-5738-5685-aee7-ec4181572c23
+
+	measure 'Duration Minutes Share' = DIVIDE([Duration Minutes], CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: 11c9d879-7d86-5327-8ed3-af11c5e958af
+
+	measure 'Long Minutes' = IF([_Allow Duration], CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), DimDurationBand[is_over60] = 1))
+		formatString: #,0
+		lineageTag: 2ea60246-72ca-517d-b7b9-35e211373d89
+
+	measure 'Long Minutes Share' = DIVIDE([Long Minutes], CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: f7071c5d-5d3f-59f6-b24e-346fcd0f8968
+
+	measure 'MFDV Minutes' = IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), FactDuration[is_bus_mfdv] = 1))
+		formatString: #,0
+		lineageTag: 30c04e21-4a60-543c-bf32-f2bcae1b8767
+
+	measure 'MFDV Minutes Share' = DIVIDE([MFDV Minutes], CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv])))
+		formatString: 0.00%
+		lineageTag: 6e3f926c-98db-5fea-91db-d18778e2c71e
+
+	measure 'Overlap Minutes' = IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus", CALCULATE(SUM(FactDuration[recorded_delay_minutes]), REMOVEFILTERS(DimDurationBand), REMOVEFILTERS(FactDuration[is_bus_mfdv]), FactDuration[is_bus_mfdv] = 1, DimDurationBand[is_over60] = 1))
+		formatString: #,0
+		lineageTag: d48be668-ff02-5bd2-9933-ce23a1a17e2a
+
+	measure 'Union Minutes' =
+			VAR MfdvValue = [MFDV Minutes]
+			VAR LongValue = [Long Minutes]
+			VAR OverlapValue = [Overlap Minutes]
+			RETURN IF([_Allow Duration] && SELECTEDVALUE(DimMode[source_mode]) = "bus",
+			    IF(ISBLANK(MfdvValue) && ISBLANK(LongValue), BLANK(),
+			        MfdvValue + LongValue - OverlapValue))
+		formatString: #,0
+		lineageTag: 304b0a52-f139-537c-96c7-f36e99971f39
+
+	measure 'Coverage Note' =
+			VAR ModeValue = SELECTEDVALUE(DimMode[source_mode])
+			VAR FirstObservedDate = MIN(FactMonth[first_observed_date])
+			VAR LastObservedDate = MAX(FactMonth[last_observed_date])
+			RETURN
+			IF(
+			    NOT [_Allow Overview],
+			    "Unsupported category filter: clear selection.",
+			    IF(
+			        NOT HASONEVALUE(DimMode[source_mode]),
+			        "Multiple modes: unequal reporting coverage; counts are inventory, not reliability.",
+			        IF(
+			            ISBLANK(FirstObservedDate),
+			            "No selected reporting rows; do not interpret as zero-delay service.",
+			            ModeValue & ": " &
+			            FORMAT(FirstObservedDate, "yyyy-MM-dd") & " to " &
+			            FORMAT(LastObservedDate, "yyyy-MM-dd") & "; " &
+			            FORMAT([Overview Observed Dates], "#,0") &
+			            " observed dates. Coverage is not service exposure."
+			        )
+			    )
+			)
+		lineageTag: 38cb7626-04f2-512e-9a0d-2940c0c8babf
+
+	column source_mode
+		dataType: string
+		isHidden
+		lineageTag: 55ad4fc7-44f1-5f8d-80d5-91cf930bed1f
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 54160c3c-6bcc-5997-b14a-7ed832b34341
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column recorded_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 03945e28-7213-5299-8e39-21bd4b4ce84e
+		summarizeBy: none
+		sourceColumn: recorded_incidents
+
+	column duration_eligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 41d5dd40-7ca1-51c6-a0ff-d12c2b2482eb
+		summarizeBy: none
+		sourceColumn: duration_eligible_incidents
+
+	column duration_ineligible_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 364a131b-fe25-5c78-8983-f52841680d0d
+		summarizeBy: none
+		sourceColumn: duration_ineligible_incidents
+
+	column recorded_delay_minutes
+		dataType: double
+		isHidden
+		lineageTag: d01aef3d-b10a-508c-892a-2f22439ffcbc
+		summarizeBy: none
+		sourceColumn: recorded_delay_minutes
+
+	column zero_minute_incidents
+		dataType: int64
+		isHidden
+		lineageTag: e16a3a63-59d3-5fa6-9a98-ec2f27ce5f6b
+		summarizeBy: none
+		sourceColumn: zero_minute_incidents
+
+	column observed_dates
+		dataType: int64
+		isHidden
+		lineageTag: 06c287a0-2ae3-5819-a30d-de1dafc55369
+		summarizeBy: none
+		sourceColumn: observed_dates
+
+	column weekday_conflicts
+		dataType: int64
+		isHidden
+		lineageTag: 133dbca7-def3-5159-918a-32e2f6ba1671
+		summarizeBy: none
+		sourceColumn: weekday_conflicts
+
+	column duplicate_candidate_records
+		dataType: int64
+		isHidden
+		lineageTag: ed4a772e-8223-503c-9ddd-800c780a18d6
+		summarizeBy: none
+		sourceColumn: duplicate_candidate_records
+
+	column first_observed_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 86da8357-0453-5fdd-95b3-d864083bef22
+		summarizeBy: none
+		sourceColumn: first_observed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_observed_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 04bd383e-2914-53e9-bfbe-0e055fa11030
+		summarizeBy: none
+		sourceColumn: last_observed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_month_days
+		dataType: int64
+		isHidden
+		lineageTag: f5f287a8-02fc-5ccf-a953-2a102885d5eb
+		summarizeBy: none
+		sourceColumn: calendar_month_days
+
+	column missing_code_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 4d3a4e5e-8701-5283-8488-d94f8c38656e
+		summarizeBy: none
+		sourceColumn: missing_code_incidents
+
+	column missing_line_incidents
+		dataType: int64
+		isHidden
+		lineageTag: 39b486ed-5e7e-55b8-9446-fe09187e309e
+		summarizeBy: none
+		sourceColumn: missing_line_incidents
+
+	partition FactMonth = m
+		mode: import
+		source =
+				ReadTtcCsv("fact_month.csv", {
+				    {"source_mode", type text},
+				    {"month_start", type date},
+				    {"recorded_incidents", Int64.Type},
+				    {"duration_eligible_incidents", Int64.Type},
+				    {"duration_ineligible_incidents", Int64.Type},
+				    {"recorded_delay_minutes", type number},
+				    {"zero_minute_incidents", Int64.Type},
+				    {"observed_dates", Int64.Type},
+				    {"weekday_conflicts", Int64.Type},
+				    {"duplicate_candidate_records", Int64.Type},
+				    {"first_observed_date", type date},
+				    {"last_observed_date", type date},
+				    {"calendar_month_days", Int64.Type},
+				    {"missing_code_incidents", Int64.Type},
+				    {"missing_line_incidents", Int64.Type}
+				})
+
+	annotation PBI_ResultType = Table
+

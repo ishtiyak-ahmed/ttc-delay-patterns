@@ -1,0 +1,15 @@
+{
+  "evidence_type": "User-confirmed results in final publication integration request",
+  "refresh_and_save_reopen": "passed",
+  "navigation_sync_independent_panels_resets": "passed",
+  "bus_lrt_coverage_cohorts": "passed",
+  "expected_query_rows_matched": 128,
+  "acceptance_checks_passed": 66,
+  "measures_evaluated_without_errors": 54,
+  "original_validation_queries_passed": 4,
+  "monthly_code_share_series": "connected lines confirmed",
+  "desktop_version": "not supplied",
+  "actual_final_source_received": true,
+  "additional_runtime_evidence_invented": false,
+  "source_archive_sha256": "a876b3988dac4c2c798a25f282f66bdf6f16d1272ce151cf00f4245c933522ef"
+}

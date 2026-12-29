@@ -1,0 +1,176 @@
+table DimMode
+	lineageTag: 9f57b2e0-30fb-521e-9d4c-20218bbdbfee
+
+	column source_mode
+		dataType: string
+		lineageTag: 21a05034-dc11-5a96-b81e-5e61e4906bc1
+		summarizeBy: none
+		sourceColumn: source_mode
+
+	column snapshot_id
+		dataType: int64
+		isHidden
+		lineageTag: 86fbf625-77ce-5ed0-af15-0238a5beb36b
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+	column resource_id
+		dataType: string
+		isHidden
+		lineageTag: f4b040e2-1f71-5f95-b8d2-10f1e4e3962e
+		summarizeBy: none
+		sourceColumn: resource_id
+
+	column raw_sha256
+		dataType: string
+		isHidden
+		lineageTag: 31d294c8-3805-5fe7-a14e-c4a7b1fae008
+		summarizeBy: none
+		sourceColumn: raw_sha256
+
+	column first_observed_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: 29576cd9-b001-559d-bb36-8a351e8e251e
+		summarizeBy: none
+		sourceColumn: first_observed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_observed_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: d7066436-d4ee-5deb-8814-9b9c45ed3a30
+		summarizeBy: none
+		sourceColumn: last_observed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observed_dates
+		dataType: int64
+		isHidden
+		lineageTag: d17eb7d6-327d-5d12-a516-5dc61ceb9da8
+		summarizeBy: none
+		sourceColumn: observed_dates
+
+	column calendar_span_days
+		dataType: int64
+		isHidden
+		lineageTag: 5fb1141c-6d0b-5075-a78d-8501e5f69dfe
+		summarizeBy: none
+		sourceColumn: calendar_span_days
+
+	column dates_without_records_within_span
+		dataType: int64
+		isHidden
+		lineageTag: ff61e828-13f9-5ba0-b279-52257810119e
+		summarizeBy: none
+		sourceColumn: dates_without_records_within_span
+
+	column observed_months
+		dataType: int64
+		isHidden
+		lineageTag: 62b6cf8e-5cb5-548f-ab2c-d2e660acb7e2
+		summarizeBy: none
+		sourceColumn: observed_months
+
+	column selected_records
+		dataType: int64
+		isHidden
+		lineageTag: 4cc184ca-b6fb-5d1f-9883-e0f55e079fe0
+		summarizeBy: none
+		sourceColumn: selected_records
+
+	column outside_or_unallocated_scope
+		dataType: int64
+		isHidden
+		lineageTag: f0219967-39d3-5cc0-966c-e0c483e3754c
+		summarizeBy: none
+		sourceColumn: outside_or_unallocated_scope
+
+	column missing_date
+		dataType: int64
+		isHidden
+		lineageTag: 04c1b8cd-86e7-5a7b-80a3-bd7b565c65a0
+		summarizeBy: none
+		sourceColumn: missing_date
+
+	column invalid_date
+		dataType: int64
+		isHidden
+		lineageTag: 7cd13e3d-4bc0-5900-a113-956bebf13cbd
+		summarizeBy: none
+		sourceColumn: invalid_date
+
+	column missing_time
+		dataType: int64
+		isHidden
+		lineageTag: e85c3f71-6835-5331-ac81-bd1dba30d4b2
+		summarizeBy: none
+		sourceColumn: missing_time
+
+	column invalid_time
+		dataType: int64
+		isHidden
+		lineageTag: 3cc2d485-a518-5a8a-a8c1-6e34dca2a6df
+		summarizeBy: none
+		sourceColumn: invalid_time
+
+	column missing_delay
+		dataType: int64
+		isHidden
+		lineageTag: 7c1aef0a-4be0-54c6-bdc1-f37b396a3aeb
+		summarizeBy: none
+		sourceColumn: missing_delay
+
+	column invalid_delay
+		dataType: int64
+		isHidden
+		lineageTag: 08af8e97-035b-549d-ba37-aa2ad7e52109
+		summarizeBy: none
+		sourceColumn: invalid_delay
+
+	column negative_delay_records
+		dataType: int64
+		isHidden
+		lineageTag: cc98f000-a8b0-55b0-9198-ac9b2da9af95
+		summarizeBy: none
+		sourceColumn: negative_delay_records
+
+	column validated_weekday_records
+		dataType: int64
+		isHidden
+		lineageTag: d0725609-5458-5595-81a3-2b194626a746
+		summarizeBy: none
+		sourceColumn: validated_weekday_records
+
+	partition DimMode = m
+		mode: import
+		source =
+				ReadTtcCsv("dim_mode.csv", {
+				    {"source_mode", type text},
+				    {"snapshot_id", Int64.Type},
+				    {"resource_id", type text},
+				    {"raw_sha256", type text},
+				    {"first_observed_date", type date},
+				    {"last_observed_date", type date},
+				    {"observed_dates", Int64.Type},
+				    {"calendar_span_days", Int64.Type},
+				    {"dates_without_records_within_span", Int64.Type},
+				    {"observed_months", Int64.Type},
+				    {"selected_records", Int64.Type},
+				    {"outside_or_unallocated_scope", Int64.Type},
+				    {"missing_date", Int64.Type},
+				    {"invalid_date", Int64.Type},
+				    {"missing_time", Int64.Type},
+				    {"invalid_time", Int64.Type},
+				    {"missing_delay", Int64.Type},
+				    {"invalid_delay", Int64.Type},
+				    {"negative_delay_records", Int64.Type},
+				    {"validated_weekday_records", Int64.Type}
+				})
+
+	annotation PBI_ResultType = Table
+
