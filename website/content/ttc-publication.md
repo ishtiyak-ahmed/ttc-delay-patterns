@@ -1,10 +1,16 @@
+**Bus MFDV diversion-coded records account for 7.13% of Bus records but 40.28% of recorded Bus minutes**.
+
+[[figure:capture1]]
+
+[Explore the complete three-page Power BI report](#report).
+
 ## Project Overview
 
 **Research question: What changes when recorded TTC delays are examined through duration rather than incident frequency alone?**
 
 As a regular TTC commuter, I wanted to investigate recurring disruption patterns beyond my own experience. Counting records seemed a natural starting point. It soon became clear that the most frequently reported category and the category accumulating the most recorded delay minutes could tell very different stories.
 
-The central finding is a persistent difference between the two measures: **Bus MFDV diversion-coded records account for 7.13% of Bus records but 40.28% of recorded Bus minutes**. MFDV leads recorded minutes in all twenty study months, while leading incident frequency in only two. This contrast motivates the investigation below.
+MFDV leads recorded minutes in all twenty study months, while leading incident frequency in only two. This contrast motivates the investigation below.
 
 I built a local Python, SQLite and SQL workflow that preserves the published records, checks their interpretation and produces reproducible analytical outputs. The work spans source acquisition, lossless staging, curated validation, grain-aware SQL, official-code enrichment and Power BI reporting. The engineering is part of the investigation: a ranking is useful only if its population, denominator and source version can be explained.
 
@@ -137,7 +143,7 @@ The report uses **10 tables, 13 active single-direction relationships and 54 exi
 
 The executive page contains recorded incidents, recorded minutes, zero-minute share and average recorded minutes per eligible record. A native grouped duration-band comparison sits beside separate monthly count/minute trends. Controls preserve reporting-period context and unequal mode coverage.
 
-[[figure:capture1]]
+[View the authentic Frequency vs. Duration capture at the top of this page](#report-page-1).
 
 ### Concentration & Persistence
 

@@ -4,7 +4,7 @@
 
 ## Scope and design source
 
-The maintained publication is `content/ttc-publication.md` plus `content/technical-notes.md`. App.tsx renders their bodies in order, adds verified figures/tables, and derives the hierarchical contents list from their actual headings. The existing six-section v2 manuscript and earlier coverage/validation records remain unchanged as historical sources. This is a substantive reorganization, not a replacement with short portfolio summaries.
+The maintained publication is `content/ttc-publication.md` plus `content/technical-notes.md`. App.tsx renders the homepage opening before Project Overview, then the eight section bodies in order, and adds verified figures/tables, and derives the hierarchical contents list from their actual headings. The existing six-section v2 manuscript and earlier coverage/validation records remain unchanged as historical sources. This is a substantive reorganization, not a replacement with short portfolio summaries.
 
 The finalized live RetailJourney stylesheet was inspected in Chrome and matched byte-for-byte to its final local `site/assets/site.css` (SHA-256 `2ff2e214c7bff6feac9392a7958868ad71cbf514ce0fa9fcba363aa25786b651`). Its publication foundation was reused with narrow TTC adaptations: React rendering, controlled local SVG figures, evidence tables, capture status, mobile controls and accessible enlargement. Source Sans 3/OFL are local assets. The live reference, not an earlier proposal, establishes the typography, colours and proportions. No RetailJourney data or analytical claims were copied.
 
@@ -74,7 +74,7 @@ The semantic figure is reused in notes for inspection, not treated as an additio
 
 ## Editorial changes and retained material
 
-- The earlier six-section narrative is reorganized into the approved eight sections. Findings move before engineering detail. The oversized hero, decorative numbering, author-image slot and prominent dashboard placeholder are removed. The actual three report captures now sit with their page descriptions.
+- The earlier six-section narrative is reorganized into the approved eight sections. Findings move before engineering detail. The oversized hero, decorative numbering, author-image slot and prominent dashboard placeholder are removed. The authentic Frequency vs. Duration capture is shown once in the homepage opening, following the research context and flagship 7.13%/40.28% finding. Its detailed report subsection links back to that capture; the other two captures remain with their page descriptions. A link below the opening capture leads to the complete three-page report section.
 - Detailed ingestion, keys, eligibility, SQL/DAX and supporting line/LRT evidence move into Technical Notes instead of being discarded. Valuable EFO and monthly-ranking qualifications remain in both appropriate summary/detail forms.
 - Corrected claims: no premature route/code normalization; candidate duplicates are not verified duplicate incidents; en-dash recovery is strict/version-bound rather than editorial repair; source weekday retained; LRT pre-observation history is distinct from its single within-span gap.
 - Power BI wording now reflects actual reconstructed the actual Windows-saved pages, not a planned dashboard, a recovered PBIX or a publicly embedded report. Final rendering/interaction acceptance is now owner-confirmed and separately recorded.

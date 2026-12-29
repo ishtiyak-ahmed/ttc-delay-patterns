@@ -71,3 +71,6 @@ h1,h2,h3,h4{color:#282C34}header :focus-visible{outline-color:#FFFFFF}header .po
 }
 
 .capture-label{overflow-wrap:anywhere}.dialog-viewport img{width:auto;min-width:0;max-width:none;height:auto}
+
+/* Reuse the authentic first report capture once, before the substantive article. */
+.opening-report>p:first-child{margin:16px 0;font-size:17px;line-height:1.5}.opening-report .report-panel{margin:16px 0 10px}.opening-report .capture-label{margin:0 0 8px;font-size:13px}.opening-report .report-panel figcaption{font-size:13px;line-height:1.5}.opening-report>p:last-child{margin:10px 0 0;font-size:15px}

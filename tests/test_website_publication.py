@@ -13,6 +13,11 @@ class PublicationTests(unittest.TestCase):
   self.assertEqual(re.findall(r'\[\[figure:(capture\d)\]\]',article),['capture1','capture2','capture3'])
   for statement in ['user-confirmed Windows results','770 candidate records','387 occurrences beyond','January 23, 2026','No broad operational families are inferred']:
    self.assertIn(statement,article)
+ def test_opening_reuses_first_capture_once_before_overview(self):
+  article=(ROOT/'website/content/ttc-publication.md').read_text();opening,body=article.split('## Project Overview',1)
+  self.assertIn('7.13%',opening);self.assertIn('40.28%',opening);self.assertIn('[[figure:capture1]]',opening);self.assertIn('](#report)',opening)
+  self.assertNotIn('[[figure:capture1]]',body);self.assertIn('](#report-page-1)',body)
+  app=(ROOT/'website/src/App.tsx').read_text();self.assertLess(app.index('className="opening-report"'),app.index('<article>'))
  def test_all_publication_figures_are_deterministic_and_current(self):
   m=module('publication_figures','website/tools/generate_publication_assets.py');first,data=m.build();second,again=m.build()
   self.assertEqual((first,data),(second,again));self.assertEqual(len(first),7)
